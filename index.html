@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anubis · Crypto research writer and educator</title>
+<meta name="description" content="Portfolio of Anubis (@Anubis_Crypto_): research writing, explainers and open source testing on Flare, XRP and XRPFi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0b0a;
+  --bg-elevated: #161412;
+  --bg-card: #1c1917;
+  --text: #f3efe9;
+  --text-muted: #b5aea6;
+  --gold: #c9a84c;
+  --gold-soft: #e8d5a3;
+  --border: #2e2a26;
+  --max: 820px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(ellipse at 20% 10%, rgba(201,168,76,0.06) 0%, transparent 50%),
+                    radial-gradient(ellipse at 80% 90%, rgba(201,168,76,0.04) 0%, transparent 40%);
+  z-index: -1;
+}
+.wrap {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+header {
+  padding: 4.5rem 0 3rem;
+  text-align: center;
+  position: relative;
+}
+header::after {
+  content: "";
+  display: block;
+  width: 120px;
+  height: 2px;
+  margin: 2rem auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.kicker {
+  font-family: Cinzel, serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 1rem;
+}
+h1 {
+  font-family: Cinzel, serif;
+  font-weight: 700;
+  font-size: clamp(3.2rem, 12vw, 5.5rem);
+  letter-spacing: 0.04em;
+  margin: 0 0 1.25rem;
+  line-height: 0.95;
+  color: var(--text);
+}
+.intro {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  max-width: 38rem;
+  margin: 0 auto 1.75rem;
+}
+.badge {
+  display: inline-block;
+  border: 1px solid var(--gold);
+  color: var(--gold-soft);
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  margin-bottom: 1.75rem;
+}
+.contact {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+.contact a {
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+.contact a:hover { border-bottom-color: var(--gold); }
+section { padding: 3.5rem 0; }
+h2 {
+  font-family: Cinzel, serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  margin: 0 0 1.75rem;
+  letter-spacing: 0.02em;
+}
+.glance {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 640px) {
+  .glance { grid-template-columns: 1fr 1fr; }
+}
+.stat {
+  background: var(--bg-elevated);
+  padding: 1.5rem 1.25rem;
+  border-left: 3px solid var(--gold);
+}
+.stat-num {
+  font-family: Cinzel, serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 0.4rem;
+}
+.stat p { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+.work {
+  margin-bottom: 3.25rem;
+  padding-bottom: 3.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.work:last-of-type { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.work-label {
+  font-family: Cinzel, serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin: 0 0 0.5rem;
+}
+.work h3 {
+  font-family: Cinzel, serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  margin: 0 0 0.85rem;
+  line-height: 1.25;
+}
+.work p { margin: 0 0 1rem; }
+.proof {
+  font-style: italic;
+  color: var(--text-muted);
+  border-left: 2px solid var(--gold);
+  padding-left: 1rem;
+  margin: 1rem 0;
+}
+.links {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+.links a {
+  color: var(--gold);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(201,168,76,0.35);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.links a:hover { border-bottom-color: var(--gold); color: var(--gold-soft); }
+.quotes { display: grid; gap: 1.75rem; }
+blockquote {
+  margin: 0;
+  background: var(--bg-elevated);
+  padding: 1.5rem 1.35rem 1.35rem;
+  border-top: 2px solid var(--gold);
+  position: relative;
+}
+blockquote p { margin: 0 0 0.75rem; font-size: 1.05rem; }
+blockquote cite {
+  display: block;
+  font-style: normal;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+.how ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+.how li { margin-bottom: 0.75rem; }
+footer {
+  padding: 3rem 0 2.5rem;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stat, .work, blockquote {
+    animation: fadeUp 0.6s ease both;
+  }
+  .stat:nth-child(2) { animation-delay: 0.05s; }
+  .stat:nth-child(3) { animation-delay: 0.1s; }
+  .stat:nth-child(4) { animation-delay: 0.15s; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="kicker">Portfolio · December 2026</p>
+    <h1>Anubis</h1>
+    <p class="intro">I explain how crypto systems actually work, with primary sources and real numbers. For three years I've written about Flare, XRP and XRPFi: explainer threads, a governance series, a weekly newsletter, interactive tools, and open source testing.</p>
+    <p class="badge">Open to content lead, DevRel and education roles in crypto, web3 and AI</p>
+    <p class="contact">DM on X <a href="https://x.com/Anubis_Crypto_">@Anubis_Crypto_</a> · GitHub <a href="https://github.com/AnubisCrypto">AnubisCrypto</a> · Newsletter <a href="https://theflarebrief.substack.com">The Flare Brief</a></p>
+  </header>
+
+  <section>
+    <h2>At a glance</h2>
+    <div class="glance">
+      <div class="stat">
+        <div class="stat-num">74K</div>
+        <p>views on "Flare for XRP", my onboarding thread</p>
+      </div>
+      <div class="stat">
+        <div class="stat-num">13.9K</div>
+        <p>views on the FIP Files index, a 17-chapter governance series</p>
+      </div>
+      <div class="stat">
+        <div class="stat-num">7K</div>
+        <p>views on an interactive map of Flare, quoted by Flare's CEO</p>
+      </div>
+      <div class="stat">
+        <div class="stat-num">~2 in 3</div>
+        <p>readers opened each of the first four newsletter issues</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Selected work</h2>
+
+    <article class="work">
+      <p class="work-label">Newsletter · weekly since Nov 2026</p>
+      <h3>The Flare Brief</h3>
+      <p>A Sunday newsletter on Flare for XRP and FLR holders: what changed this week, with every number dated and sourced. Most issues include someone from the ecosystem: a former Flare docs writer, the co-founder of ProofRails, a Flare DevRel engineer, and an on-chain analyst who helped build a monthly FXRP table.</p>
+      <p class="proof">Guests review their sections before publication. Corrections run openly in the next issue.</p>
+      <p class="links"> <a href="https://theflarebrief.substack.com">All issues</a> · <a href="https://theflarebrief.substack.com/p/where-1461m-fxrp-sits-and-what-its">Where 146.1M FXRP sits</a> · <a href="https://theflarebrief.substack.com/p/two-and-a-half-cents-an-instruction">FIP.17 deep dive</a> · <a href="https://theflarebrief.substack.com/p/what-happened-to-the-xrpl-payment">ProofRails, co-founder checked</a></p>
+    </article>
+
+    <article class="work">
+      <p class="work-label">Interactive explainer · GitHub Pages</p>
+      <h3>The Flare stack, on one map</h3>
+      <p>A one-page map of Flare's three layers. Click any block to see what it does and what it depends on, toggle where FLR is used, or follow a single XRP step by step from the XRP Ledger into DeFi.</p>
+      <p class="proof">Flare's CEO Hugo Philion quoted the thread: "Excellent visual explanation of the different layers of Flare."</p>
+      <p class="links"> <a href="https://anubiscrypto666.github.io/flare-stack/">Open the map</a> · <a href="https://x.com/Anubis_Crypto_/status/2125169167904956752">Launch thread</a></p>
+    </article>
+
+    <article class="work">
+      <p class="work-label">Open source testing · Dec 2026</p>
+      <h3>Flare Agent Runtime: first macOS test reports</h3>
+      <p>I tested a new wallet and policy layer for AI agents on a platform its CI didn't cover. All tests passed on two versions, including the attack tests. I reported a unit test that quietly needed the network and a demo that contradicted its own heading. I don't write code: I ran the suite, read the output with an AI assistant's help, and wrote it up.</p>
+      <p class="proof">The author fixed both within four days and added me to the project's Contributors section.</p>
+      <p class="links"> <a href="https://github.com/TheVictorMunoz/flare-agent-runtime/issues/7">Issue #7</a> · <a href="https://github.com/TheVictorMunoz/flare-agent-runtime">Repo and Contributors</a> · <a href="https://x.com/Anubis_Crypto_/status/2130716474910089436">Write-up on X</a></p>
+    </article>
+
+    <article class="work">
+      <p class="work-label">Governance series · 17 chapters</p>
+      <h3>FIP Files</h3>
+      <p>Every Flare Improvement Proposal, one chapter each: what changed, who voted, and what it means for a regular holder. The index became my most-read single post of 2026, and the series continues as new proposals pass.</p>
+      <p class="links"> <a href="https://x.com/anubis_crypto_/status/2104971971435925566">The complete index</a> · <a href="https://x.com/Anubis_Crypto_/status/2130313648744657190">Chapter 17: Confidential Compute</a></p>
+    </article>
+
+    <article class="work">
+      <p class="work-label">On-chain research</p>
+      <h3>Where FXRP sits, and what it's doing</h3>
+      <p>A monthly table that counts every wrapped XRP once, where it actually sits on Flare: cover capital, lending, bridged out, DEX liquidity, and what can't be attributed yet. Built from the Flare explorer and cross-checked against an independent breakdown. A companion post on why FXRP growth doesn't lift FLR reached 6K views.</p>
+      <p class="links"> <a href="https://theflarebrief.substack.com/p/where-1461m-fxrp-sits-and-what-its">The table</a> · <a href="https://x.com/anubis_crypto_/status/2126774527581655248">FXRP is XRP, not FLR</a></p>
+    </article>
+
+    <article class="work">
+      <p class="work-label">XRP Ledger Education Month · Nov-Dec 2026</p>
+      <h3>Ledger Scrolls</h3>
+      <p>Eight chapters, a short film and a simulator explaining how the XRP Ledger works: amendments and voting, consensus, issued tokens, the lending protocol, confidential transfers. Every claim checked against xrpl.org, sources in the first reply.</p>
+      <p class="links"> <a href="https://x.com/anubis_crypto_/status/2128904671632957536">Series index</a> · <a href="https://anubiscrypto666.github.io/can-it-pass/">Simulator: can an amendment pass?</a> · <a href="https://x.com/anubis_crypto_/status/2125280789621252535">Film on consensus</a></p>
+    </article>
+
+    <article class="work">
+      <p class="work-label">Earlier threads</p>
+      <h3>Onboarding and deep dives</h3>
+      <p>"Flare for XRP" walked XRP holders into Flare's DeFi in 17 parts (74K views). A 17-part deep dive on TEEs and protocol-managed wallets explained Flare 2.0 before it shipped (68K views, 106 bookmarks).</p>
+      <p class="links"> <a href="https://x.com/anubis_crypto_/status/1930677676119085155">Flare for XRP</a> · <a href="https://x.com/anubis_crypto_/status/1963272093078008078">TEEs deep dive</a></p>
+    </article>
+  </section>
+
+  <section>
+    <h2>What people said, in public</h2>
+    <div class="quotes">
+      <blockquote>
+        <p>"Excellent visual explanation of the different layers of Flare."</p>
+        <cite>Hugo Philion, CEO of Flare, quoting the map</cite>
+      </blockquote>
+      <blockquote>
+        <p>"Please read this carefully. I really hope more people understand that with agency and AI agents, there's very little stopping you from just doing things and continuously improving."</p>
+        <cite>Victor Muñoz, DevRel at Flare and author of Flare Agent Runtime, quoting my test write-up</cite>
+      </blockquote>
+      <blockquote>
+        <p>"Love what you're also doing to help inform the community."</p>
+        <cite>John, Digital Dynamix (@CommunityFlare), on my breakdown of his LayerZero video</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>How I work</h2>
+    <ul>
+      <li>Primary sources first. Every number has a date and a link; if I can't verify it, it doesn't go in.</li>
+      <li>People I write about see their part before it goes out.</li>
+      <li>Corrections in public, in the next issue or under the original post.</li>
+      <li>Explain, don't hype. No price calls, no paid promotion.</li>
+      <li>I build with AI tools: interactive pages, data tables, simulators, AI-assisted video.</li>
+    </ul>
+  </section>
+
+  <footer>
+    Independent writer. Not affiliated with Flare, Firelight, the XRP Ledger Foundation or any project mentioned here. Nothing here is financial advice.
+  </footer>
+</div>
+</body>
+</html>
